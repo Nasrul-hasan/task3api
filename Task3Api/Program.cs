@@ -3,6 +3,14 @@ using System.Numerics;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
+// 🔥 Render port binding (VERY IMPORTANT)
+var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
+app.Urls.Add($"http://0.0.0.0:{port}");
+
+// ✅ Health check route
+app.MapGet("/", () => "Task3Api is running");
+
+// MY  API
 app.MapGet("/nasrulhasan2010_gmail_com", (string? x, string? y) =>
 {
     if (!BigInteger.TryParse(x, out var a) ||
